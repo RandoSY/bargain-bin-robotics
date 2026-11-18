@@ -49,6 +49,8 @@ The NOTHING IS FREE energy mission belongs educationally to CORE 10/NIF while it
 
 The first packaged release should be one canonical robot mission with a clearly documented low-cost platform, runnable code, expected behavior, test procedure, and either a Lazy LiDAR demonstration or NIF-style energy mission.
 
+**Classroom preview:** [Cutebot Motion Evidence Lab](exemplars/cutebot-motion-evidence/) uses a repeatable timed-drive mission to compare motor commands, accelerometer evidence, and tape-measured displacement. The firmware is compiled; physical trials are pending.
+
 ## Current state
 
 **Lifecycle:** `active`

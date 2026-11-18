@@ -1,0 +1,15 @@
+{
+    "name": "ROBOT_EDU Cutebot Motion Evidence",
+    "description": "A timed-drive and repeatability inquiry for original Smart Cutebot and micro:bit V2.",
+    "dependencies": {
+        "core": "*",
+        "cutebot": "github:elecfreaks/pxt-cutebot#c30dfcdb7511e57e81ec3abdb845ea60bfebc496",
+        "datalogger": "*",
+        "microphone": "*"
+    },
+    "files": [
+        "main.ts"
+    ],
+    "public": false,
+    "preferredEditor": "tsprj"
+}
