@@ -45,6 +45,27 @@ The NOTHING IS FREE energy mission belongs educationally to CORE 10/NIF while it
 - `docs/`
 - `validation/`
 
+## Universal Robot Mathematics & Motion Lab — common benchmark
+
+> You can't tell how good a shovel you've got till you have a hole. — Randall Young
+
+Need before Technology. Define one measurable job, then compare architectures by their evidence and cost. [Open the Atlas laboratory and candidate roster](https://randosy.github.io/project-atlas/atlas/cutebot-scientific-lab/#platforms). CuteBot is the first implementation, not a required platform.
+
+| Candidate | Experimental role | Validation status |
+|---|---|---|
+| $10 STC8051 ultrasonic robot | Minimum-cost baseline; timed motion and range | Confirm board revision, firmware and logging |
+| Standard ELECFREAKS CuteBot | micro:bit classroom motion evidence | Compiled kit; physical trials pending |
+| Original SparkFun XRP / Pico W | Encoder feedback, wireless logging, closed-loop comparison | Calibrate and test; confirm board revision |
+| Cytron Maker Pi / RP2040 and Arduino-class robots | Additional low-cost platforms | Confirm configuration and enroll |
+| Arduino Alvik | Prospective dual-processor comparison with encoders and ToF | Not yet acquired or validated |
+| RP2040/RP2350 carrier + ESP32-S3 supervisor | Separate hardware control and navigation/communications | Architecture proposal; evaluate implementations |
+
+**Common job:** use a level lane and fixed reflector, compare constant, stepped and changing commands with repeated trials, actual timestamps and independent tape/video displacement. Import time and position/range CSV into the same calculus dashboard. Record independent velocity when available; integrating velocity derived from the same positions is not independent validation.
+
+**Scorecard:** endpoint error, repeatability, velocity variation, independent integration error where applicable, valid data fraction, setup effort, and complete as-tested cost. Publish raw data, calibration and firmware versions. Unsupported capabilities remain not applicable; do not rank before physical validation.
+
+Geometry precedes symbolic calculus. Mapping (Lazy LiDAR) and proposed SLAM are extensions, not entry requirements. The cheapest adequate platform may be the best educational value.
+
 ## First exemplar target
 
 The first packaged release should be one canonical robot mission with a clearly documented low-cost platform, runnable code, expected behavior, test procedure, and either a Lazy LiDAR demonstration or NIF-style energy mission.
