@@ -4,6 +4,10 @@
 
 Bargain Bin Robotics is the canonical home for low-cost educational robotics that uses calibration, repeated observation, statistics, and software to extract more value from inexpensive hardware.
 
+## Explore Project Atlas
+
+[Universal Robot Mathematics and Motion Lab](https://randosy.github.io/project-atlas/atlas/cutebot-scientific-lab/) — related public exhibits, educational resources and research context. Visit the [Project Atlas homepage](https://randosy.github.io/project-atlas/atlas/) to explore the full open archive.
+
 ## Core ideas
 
 ### Lazy LiDAR
