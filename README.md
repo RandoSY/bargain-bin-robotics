@@ -8,6 +8,12 @@ Bargain Bin Robotics is the canonical home for low-cost educational robotics tha
 
 [Universal Robot Mathematics and Motion Lab](https://randosy.github.io/project-atlas/atlas/cutebot-scientific-lab/) — related public exhibits, educational resources and research context. Visit the [Project Atlas homepage](https://randosy.github.io/project-atlas/atlas/) to explore the full open archive.
 
+## Rescuing the ROOT
+
+[![Rescuing the ROOT](rescuing-the-root/assets/logo.svg)](rescuing-the-root/)
+
+[Development home and future Studio source](rescuing-the-root/) · [Public exhibit](https://randosy.github.io/project-atlas/atlas/rescuing-the-root/). Independent educational robotics preservation, simulation and extensible hardware interfaces. Source release pending.
+
 ## Core ideas
 
 ### Lazy LiDAR

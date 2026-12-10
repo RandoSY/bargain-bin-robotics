@@ -1,0 +1,3 @@
+# Rescuing the ROOT — agent instructions
+
+Read README.md and CONTRIBUTING.md first. The source destination is studio/. Keep this project's scope isolated; do not modify sibling robotics projects without explicit authorization. Preserve original implementation provenance, capability contracts, units and safety boundaries. Never copy proprietary code, firmware or assets. Use public documentation and observed functional behavior; do not claim a formal clean-room audit. Distinguish simulation, example data and physical evidence. Test changes, preserve package-specific AGENTS.md, CLAUDE.md, GEMINI.md and .agent rules, update API and changelog, and report unverified features. Use review branches; do not publish releases or modify live ATLAS pages without owner authorization.
