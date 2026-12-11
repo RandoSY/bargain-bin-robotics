@@ -1,0 +1,6 @@
+.desktop-python/
+.pio/
+logs/
+__pycache__/
+*.pyc
+00/

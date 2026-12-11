@@ -22,6 +22,8 @@ This independent ATLAS initiative is not affiliated with Harvard, iRobot or SAM 
 
 Repository: `RandoSY/bargain-bin-robotics` · Branch: `main` · Directory: [`rescuing-the-root/studio/`](studio/).
 
+Sibling ESP32-C3 hardware stand-in prototype: [`rescuing-the-root/atlas-rt0-esp32c3/`](atlas-rt0-esp32c3/) (`v0.1.0`, verified with the live SAM Root Web IDE Level 1 LED test and Python BLE smoke test).
+
 When ready, extract the reviewed archive into that directory, preserving relative layout, tests and AI-agent guidance. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Roadmap

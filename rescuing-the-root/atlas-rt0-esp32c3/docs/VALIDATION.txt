@@ -1,0 +1,60 @@
+ATLAS RT0 ESP32-C3 v0.1.0 — validation record
+Date: December 10, 2026
+
+COMPLETED
+
+1. ESP32-C3 source compilation and link: PASS.
+   PlatformIO Core 6.2.0; espressif32 6.10.0; Arduino ESP32 2.0.17
+   (framework package 3.20017.241212+sha.dcc1105b);
+   NimBLE-Arduino 2.3.6; RISC-V toolchain 8.4.0+2021r2-patch5.
+   C++17; native USB; 4 MB flash; DIO; 40 MHz.
+   A later workspace restart removed the tool installation but preserved the
+   completed build. The final application binary is from that successful build;
+   its object/binary timestamps follow the last firmware source edits.
+
+2. Native protocol-engine tests: PASS.
+   Built with g++ -std=c++17 -Wall -Wextra -Werror and AddressSanitizer plus
+   UndefinedBehaviorSanitizer. LeakSanitizer disabled due to ptrace environment.
+   Covered CRC standard vector, bad frame rejection, identification, original
+   request IDs, delayed movement, signed motion, partial-pose interruption,
+   cancellation on Stop, concurrent sound/motion, marker timing, event masks,
+   synthetic sensor fields, LED dispatch, bounded names, timer wraparound,
+   continuous wheels, arcs and disconnect.
+
+3. Desktop packet/response tests: PASS, 4 tests.
+   Covered independent CRC vector, signed packet bytes, payload bounds,
+   asynchronous response routing, malformed notifications and ID wraparound.
+   Python source syntax and command-line help: PASS.
+   Desktop dependencies installed successfully on Linux/Python 3.12:
+   esptool 4.8.1, pySerial 3.5, Bleak 0.22.3.
+
+4. Firmware image inspection with esptool 4.8.1: PASS.
+   Chip ID 5 = ESP32-C3; flash 4 MB/DIO/40 MHz.
+   Application checksum and validation SHA-256: valid.
+   Bootloader checksum and validation SHA-256: valid.
+   Application file size: 522848 bytes.
+   Application validation hash:
+   d95fc5b7c254725b0b37e5ba6f485f1352d1cf317d2e9e1c89516ef31e68e6b1
+   Merged bootloader/partition/boot-app/application image starts at 0x0.
+   Boot-app image retrieved from Espressif's Arduino core 2.0.17 tag.
+
+NOT EXECUTED DURING PACKAGING
+
+Physical flashing; USB enumeration; onboard LED/BOOT operation; on-air BLE
+advertising/GATT discovery; notifications/indications/reconnection; Windows
+launcher execution; physical desktop smoke test; actual Root/SAM IDE connection
+or programs at any programming level. No ESP32-C3 was connected to the build
+environment during packaging.
+
+SUBSEQUENT BENCH RESULT — DECEMBER 10, 2026
+
+Espressif OpenOCD confirmed an ESP32-C3 with 4 MB flash. Programming the
+merged v0.1.0 image over USB-JTAG reported Verify OK. After a watchdog reset,
+a Windows BLE scan found ATLAS-RT0 with the Root discovery UUID. The user
+confirmed that the SAM Root Web IDE connected and the physical onboard LED
+responded to the Level 1 light-on, wait, light-off program. The screenshot is
+in docs/sam-root-led-test.png. The USB console, standalone BLE smoke test,
+and IDE motion, events, and reconnection remain unverified.
+
+No real motors, servos, speaker or sensors are implemented. A successful raw BLE
+test will establish a subset of protocol behavior, not complete IDE compatibility.
