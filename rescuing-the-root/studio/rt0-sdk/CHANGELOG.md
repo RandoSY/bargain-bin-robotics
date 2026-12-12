@@ -1,5 +1,9 @@
 # Changes
 
+## Motion Recorder 1.0 · companion tool
+
+Added a local HTML serial monitor, CRC and packet sequence analysis, wheel graph, simulated C++ fixture and regression tests. Firmware images and hardware evidence remain unchanged.
+
 ## 0.2.0 · December 2026 · bench preview
 
 Added a hardware interface alongside the existing Output callbacks, position feedback and encoder fault handling. Added native Alvik, CuteBot Pro V1 and V2, XRP Beta and XRP production drivers, plus a test rig with simulated encoders. A local bench page records physical trials. The SDK guide documents the C++ interface, protocol subset and porting process.
