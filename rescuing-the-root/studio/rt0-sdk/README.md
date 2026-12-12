@@ -8,6 +8,10 @@ The test we want is simple. Save one program in SAM Root, change the connected r
 
 **Source edition.** This public tree includes the [SDK guide](docs/ATLAS_RT0_SDK_0.2.0.pdf), source, tests and bench page. The prebuilt images referenced below are in the personal desktop edition only. Build locally with `pio run -e alvik` or the matching environment. Use the resulting firmware in `.pio/build/<environment>/`.
 
+## Motion Recorder 1.0
+
+Open [RT0_Motion_Recorder.html](RT0_Motion_Recorder.html) and choose **Try simulation**. To capture Alvik, close other serial monitors, select **Connect USB**, then connect the robot in SAM Root. The recorder reads the USB trace and never arms or drives the robot. See [the bench procedure and developer tests](docs/RECORDER.md). No change to the 0.2.0 firmware is required.
+
 ## First run on Arduino Alvik
 
 1. Preserve your existing Nano firmware, projects and recovery procedure. Upload replaces the running program. Leave Alvik's motor-controller firmware alone. This uses Arduino_Alvik 1.1.1 and its startup firmware check. Disconnect servo accessories initially. Leave the base level, stationary, powered and supported so its wheels turn freely. Keep the power switch within reach.
