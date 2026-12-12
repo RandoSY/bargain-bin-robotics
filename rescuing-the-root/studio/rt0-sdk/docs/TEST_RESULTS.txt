@@ -1,0 +1,5 @@
+PASS: CRC, validation, identification, timing, signed motion, interruption, stop, concurrent channels, event masks, sensors, LED, names, wraparound, arcs, disconnect
+L-path | track 89 mm | simulated encoders | x 98.85 y 101.36 heading 1.50
+L-path | track 90 mm | simulated encoders | x 98.86 y 101.03 heading 1.31
+L-path | track 155 mm | simulated encoders | x 98.88 y 100.05 heading 0.75
+PASS: feedback, signed arcs, measured interruption, wheel commands, stalls, disconnect, faults, limits, rollover and telemetry

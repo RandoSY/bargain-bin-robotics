@@ -26,6 +26,12 @@ Sibling ESP32-C3 hardware stand-in prototype: [`rescuing-the-root/atlas-rt0-esp3
 
 When ready, extract the reviewed archive into that directory, preserving relative layout, tests and AI-agent guidance. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## RT0 adapter SDK · bench preview 0.2.0
+
+[Source and build profiles](studio/rt0-sdk/) · [Developer guide (PDF)](studio/rt0-sdk/docs/ATLAS_RT0_SDK_0.2.0.pdf) · [Hardware comparison](studio/rt0-sdk/docs/COMPATIBILITY.md)
+
+Use the existing SAM Root environment with an Arduino C++ adapter on the target robot. PlatformIO builds passed for the C3 simulator, Arduino Alvik, two CuteBot Pro protocols and both SparkFun XRP controllers. Simulated encoder tests cover completion, interruption and stall handling. Live operation on the new robots awaits bench trials. This package has a separate version from the Studio IDE.
+
 ## Roadmap
 
 1. Import reviewed local source and confirm license and provenance.

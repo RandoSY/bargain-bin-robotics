@@ -1,0 +1,3 @@
+# Continuing ATLAS RT0 SDK work
+
+Keep Arduino C++ and the six PlatformIO environments. Preserve the C3 simulator as a regression reference. Record platform, board revision, command and measurement units for every bench result. Preserve the original on-device program before reprogramming. Never substitute synthetic readings in a physical driver. Run tests/run.sh and build all targets after shared changes. Update docs/COMPATIBILITY.md, the SDK guide and CHANGELOG.md when behavior changes. Keep board-specific constants in the drivers. Preserve local stop, disarmed startup and disarm on BLE link changes. Leave compatibility claims scoped to the actual observed test.

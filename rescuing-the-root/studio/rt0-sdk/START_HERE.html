@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ATLAS | RT0 bench</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;color:#163746;background:#edf4f3;margin:0}main{margin:auto;max-width:1060px;padding:24px}
+header{background:#113649;color:white;border-radius:16px;padding:24px 28px}small{font-weight:700;color:#7ce5cd;letter-spacing:.13em}h1{font-size:clamp(26px,4vw,38px);margin:6px 0 10px;line-height:1.15}a{color:#075683;font-weight:bold}header a{color:white;margin-right:20px;display:inline-block}section{display:grid;grid-template-columns:1.12fr 1fr;gap:16px;margin-top:16px}article{background:white;border:1px solid #cfdfde;border-radius:14px;padding:20px}h2{font-size:21px;margin:0 0 12px}select,button,input{padding:9px 12px;font:inherit;border:1px solid #8da5aa;border-radius:7px}select,input{width:100%;background:white;color:inherit}button{background:#006b5e;color:white;font-weight:bold;cursor:pointer;border:none;box-shadow:0 3px 0 #00463d}code{word-break:break-word;font-size:14px}#cmd{display:block;background:#eaf2f7;padding:10px;border-radius:5px}p{margin:12px 0}strong{color:#075d56}label{font-size:14px;font-weight:650}#warn{background:#fff2d4;padding:10px;border-left:4px solid #da8c16}#fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}#result{font-weight:bold;color:#08665d}button{margin:12px 0 3px}footer{font-size:14px;margin-top:14px} @media(max-width:760px){main{padding:12px}section{grid-template-columns:1fr}article,header{padding:16px}header a{margin-top:5px}}
+</style>
+<main><header><small>PROJECT ATLAS · SDK 0.2.0 · SOURCE EDITION / BUILD WITH PLATFORMIO</small><h1>One ROOT program, three robots</h1>
+<a href="docs/ATLAS_RT0_SDK_0.2.0.pdf">SDK guide (PDF)</a><a href="https://root.samlabs.com/#/code" target="_blank" rel="noopener">SAM Root IDE ↗</a><a href="README.md">Setup notes</a><a href="docs/COMPATIBILITY.md">Comparison</a></header>
+<section><article><h2>1 &nbsp; Select your hardware</h2><select id="board" aria-label="Board"></select><p id="boardinfo"></p><code id="cmd"></code>
+<p id="warn"></p><p id="steps"></p><p>Keep the original firmware and projects backed up. Upload replaces the current program. Decline vendor firmware updates on the adapter.</p>
+</article><article><h2>2 &nbsp; Measure the L-shaped path</h2>
+<strong>Light on → 10 cm forward → 90° right → 10 cm forward → light off</strong>
+<p>Measure the axle midpoint on the floor. Start at (0, 0) facing +Y. The ideal endpoint is (100, 100) mm facing +X. This form records one physical trial. It does not connect to BLE.</p>
+<div id="fields"><label>X in mm<input type="number" step="any" id="x"></label><label>Y in mm<input type="number" step="any" id="y"></label><label>Heading in degrees<input id="angle" step="any" type="number"></label><label>Trial number<input id="trial" type="number" min="1" step="1" value="1"></label></div>
+<p id="result" aria-live="polite">Enter measurements to calculate error.</p>
+<button id="export">Save trial as CSV</button>
+</article></section>
+<footer>Bench preview · Six builds compiled. Physical motion and SAM compatibility on new hardware remain unverified. The controller uses wheel odometry. Check on a level floor away from edges.</footer></main>
+<script>
+const $=id=>document.getElementById(id);
+const targets=[
+['alvik','Arduino Alvik','Nano ESP32 on the powered Alvik base. Keep it level at startup. Use PlatformIO Upload.','Cancel','Hold OK for 1.8 s after connecting or send a.'],
+['cutebot_pro_v1','CuteBot Pro V1.0 / V1.1','micro:bit V2. Use the matching V1 HEX on MICROBIT or PlatformIO. Measure wheel geometry first.','A + B','Send a over USB after connecting.'],
+['cutebot_pro_v2','CuteBot Pro V2.0.2 / V2.1.0','micro:bit V2. Use the matching V2 HEX on MICROBIT or PlatformIO. Measure wheel geometry first.','A + B','Send a over USB after connecting.'],
+['xrp_beta','SparkFun XRP Beta · Pico W','RP2040. Use the Beta UF2 in BOOTSEL mode or PlatformIO. Verify stock jumpers.','USER','Send a over USB after connecting.'],
+['xrp','SparkFun XRP · RP2350','Production XRP with RM2. Use xrp.uf2 in BOOT mode or PlatformIO.','USER','Send a over USB after connecting.'],
+['c3_supermini','ESP32-C3 · bench simulator','The GPIO8 LED is physical. Travel, sound and sensors are simulated. Use PlatformIO Upload.','BOOT','No motor output.'],
+['rt0','SAM Root rt0 · reference','Use the original physical robot for the comparison run.','Nose button','Keep the original firmware.']];
+targets.forEach(t=>$('board').add(new Option(t[1],t[0])));
+function select(){let [id,name,info,stop,arm]=targets[$('board').selectedIndex];$('boardinfo').textContent=info;
+$('cmd').textContent=id==='rt0'?'Factory firmware only':'pio run -e '+id+' -t upload';
+$('warn').textContent='Local stop · '+stop+'. '+arm;
+$('steps').textContent=id==='rt0'?'Run the identical program on a clear floor.':id==='c3_supermini'?'Check the light–wait–light program and inspect the USB trace.':'Lift the wheels. Connect in SAM Root. Repeat the light test first. At 115200 baud, use w for wheels and p for pose. Confirm direction, local stop, SAM Stop and BLE disconnect before a floor trial. Use s to disarm.';
+for (let k of ['x','y','angle'])$(k).value='';$('trial').value=1;calc()}
+function calc(){let fields=['x','y','angle','trial'],[x,y,h,t]=fields.map(k=>$(k).valueAsNumber),ok=[x,y,h,t].every(Number.isFinite)&&Number.isInteger(t)&&t>0&&$('board').value!=='c3_supermini';
+$('export').disabled=!ok;
+if(!ok){$('result').textContent=$('board').value==='c3_supermini'?'C3 virtual results are excluded from physical trials.':'Enter all measurements and a positive trial number.';return}
+let d=Math.hypot(x-100,y-100).toFixed(2),a=(((h%360)+540)%360-180).toFixed(2);
+$('result').textContent='Endpoint error '+d+' mm · heading error '+a+'°';return [$('board').value,t,x,y,h,d,a]}
+$('export').onclick=()=>{let row=calc();if(!row)return;let a=document.createElement('a');a.download='ATLAS-'+row[0]+'-'+row[1]+'.csv';a.href=URL.createObjectURL(new Blob(['target,trial,x_mm,y_mm,heading_deg,error_mm,heading_error_deg\n'+row.join(',')+'\n'],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('board').onchange=select;$('fields').oninput=calc;select()
+</script></html>
