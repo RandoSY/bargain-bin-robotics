@@ -6,6 +6,8 @@ Bargain Bin Robotics is the canonical home for low-cost educational robotics tha
 
 ## Explore Project Atlas
 
+[Can a robot be consistent and still be wrong?](https://github.com/RandoSY/project-atlas#can-a-robot-be-consistent-and-still-be-wrong) Try a ten-minute ATLAS lesson with two sets of stopping distances. Choose a robot, test a calibration idea and reveal the teacher notes. No hardware required.
+
 [Universal Robot Mathematics and Motion Lab](https://randosy.github.io/project-atlas/atlas/cutebot-scientific-lab/) — related public exhibits, educational resources and research context. Visit the [Project Atlas homepage](https://randosy.github.io/project-atlas/atlas/) to explore the full open archive.
 
 ## Rescuing the ROOT
